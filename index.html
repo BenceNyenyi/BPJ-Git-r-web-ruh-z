@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPJ Gitár shop és Lábképek</title>
+    <style>
+        /* ALAPOK */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Black', Gadget, sans-serif;
+            transition: 0.5s ease;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #000;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TÉMÁK - KONKRÉT KÉPEKKEL */
+        
+        body.theme-acoustic { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.pexels.com/photos/3428498/pexels-photo-3428498.jpeg?auto=compress&cs=tinysrgb&w=1920');
+            --neon: #ffaa00; 
+            --glass: rgba(40, 25, 0, 0.85);
+        }
+
+        body.theme-electric { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.pexels.com/photos/164722/pexels-photo-164722.jpeg?auto=compress&cs=tinysrgb&w=1920');
+            --neon: #00e5ff; 
+            --glass: rgba(0, 15, 40, 0.85);
+        }
+
+        body.theme-rock { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.pexels.com/photos/1627933/pexels-photo-1627933.jpeg?auto=compress&cs=tinysrgb&w=1920');
+            --neon: #ff0033; 
+            --glass: rgba(30, 0, 0, 0.9);
+        }
+
+        /* LÁBKÉPEK (PEDÁLOK) TÉMA - NEON ZÖLD */
+        body.theme-pedals { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.pexels.com/photos/2105039/pexels-photo-2105039.jpeg?auto=compress&cs=tinysrgb&w=1920');
+            --neon: #39ff14; 
+            --glass: rgba(0, 30, 0, 0.9);
+        }
+
+        /* NAVIGÁCIÓ */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 5%;
+            background: rgba(0,0,0,0.95);
+            border-bottom: 3px solid var(--neon);
+            box-shadow: 0 0 25px var(--neon);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 15px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links button:hover {
+            color: var(--neon);
+            text-shadow: 0 0 15px var(--neon);
+        }
+
+        .login-btn {
+            border: 2px solid var(--neon) !important;
+            border-radius: 8px;
+            box-shadow: inset 0 0 15px var(--neon);
+        }
+
+        /* TARTALOM */
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            text-shadow: 0 0 30px var(--neon), 2px 2px #000;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 2px solid var(--neon);
+            padding: 35px;
+            border-radius: 25px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 40px var(--neon);
+        }
+
+        .card img {
+            width: 100%;
+            height: 280px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px var(--neon));
+            margin-bottom: 25px;
+        }
+
+        .buy-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--neon);
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 20px;
+            box-shadow: inset 0 0 10px var(--neon);
+        }
+
+        .buy-btn:hover {
+            background: var(--neon);
+            color: black;
+            box-shadow: 0 0 30px var(--neon);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left:0; top:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.92);
+            backdrop-filter: blur(15px);
+        }
+
+        .modal-content {
+            background: #000;
+            border: 3px solid var(--neon);
+            width: 380px;
+            margin: 12vh auto;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 0 50px var(--neon);
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            background: #111;
+            border: 2px solid var(--neon);
+            color: white;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .category-section { display: none; }
+        .category-section.active { display: block; animation: neonIn 0.6s ease-out; }
+
+        @keyframes neonIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body class="theme-acoustic">
+
+    <nav>
+        <div class="nav-links">
+            <button onclick="changeCategory('acoustic', 'theme-acoustic')">Akosztikus</button>
+            <button onclick="changeCategory('electric', 'theme-electric')">Elektromos</button>
+            <button onclick="changeCategory('rock', 'theme-rock')">HELL YEAH</button>
+            <button onclick="changeCategory('pedals', 'theme-pedals')">Lábképek</button>
+        </div>
+        <button class="login-btn nav-links" onclick="toggleModal(true)">Bejelentkezés</button>
+    </nav>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2 style="color:var(--neon); margin-bottom:30px; letter-spacing: 3px;">Fiók felület</h2>
+            <input type="text" placeholder="Felhasznalónév">
+            <input type="password" placeholder="Jelszó">
+            <button class="buy-btn" style="width:100%">bejelentkez</button>
+            <p onclick="toggleModal(false)" style="margin-top:25px; cursor:pointer; opacity:0.6; font-size: 0.9rem;">Kijelentkezés</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="acoustic" class="category-section active">
+            <h1>Arany akosztikus</h1>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.pexels.com/photos/1407322/pexels-photo-1407322.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Acoustic 1">
+                    <h2>Vintage Spirit</h2>
+                    <button class="buy-btn">95 000 Ft</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="electric" class="category-section">
+            <h1>Cyber verzió</h1>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.pexels.com/photos/2156327/pexels-photo-2156327.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Electric 1">
+                    <h2>Neon Stratocaster</h2>
+                    <button class="buy-btn">175 000 Ft</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="rock" class="category-section">
+            <h1>Infernál balta</h1>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.pexels.com/photos/2531728/pexels-photo-2531728.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Rock 1">
+                    <h2>Bloodmoon V</h2>
+                    <button class="buy-btn">245 000 Ft</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="pedals" class="category-section">
+            <h1>lábak</h1>
+            <div class="grid">
+                <div class="card">
+                    <img src="labak.htm" alt="labak">
+                    <h2>labak</h2>
+                    <button class="buy-btn">45 000 Ft/kép</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function changeCategory(id, theme) {
+            document.querySelectorAll('.category-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.body.className = theme;
+        }
+
+        function toggleModal(show) {
+            document.getElementById('loginModal').style.display = show ? 'block' : 'none';
+        }
+        
+        window.onclick = function(event) {
+            let modal = document.getElementById('loginModal');
+            if (event.target == modal) toggleModal(false);
+        }
+    </script>
+</body>
+</html>
